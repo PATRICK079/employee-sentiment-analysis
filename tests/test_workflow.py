@@ -27,9 +27,9 @@ def test_rolling_flight_risk_uses_strict_30_day_window():
 
 def test_ranking_tie_breaks_alphabetically():
     monthly = pd.DataFrame({
-        "from": ["z@example.com", "a@example.com"],
+        "from": ["z_employee", "a_employee"],
         "month": ["2020-01", "2020-01"],
         "monthly_score": [2, 2],
     })
     result = monthly_rankings(monthly, n=2)
-    assert result.iloc[0]["from"] == "a@example.com"
+    assert result.iloc[0]["from"] == "a_employee"
