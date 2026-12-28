@@ -4,14 +4,14 @@
 
 The analysis processes unlabeled employee messages, assigns Positive, Neutral, or Negative sentiment, calculates monthly employee scores, ranks employees, applies the assignment's rolling 30-day flight-risk rule, and evaluates a linear regression baseline.
 
-The supplied dataset produced 2,191 usable messages from 10 sender identifiers across 24 months:
+The supplied dataset produced 2,191 usable messages from 10 sender identifiers across 24 months. TextBlob polarity was used for sentiment labeling:
 
-- Positive: 704
-- Neutral: 1,408
-- Negative: 79
-- Rolling 30-day flight-risk indicators: 1 anonymized employee
+- Positive: 1,250
+- Neutral: 675
+- Negative: 266
+- Rolling 30-day flight-risk indicators: 9 anonymized employees
 
-The aggregate top three anonymized employees by summed monthly score had scores of 22.339, 21.714, and 19.455. The flagged rolling window contained four negative messages between 2010-12-18 and 2011-01-01.
+The aggregate top three anonymized employees by summed monthly score had scores of 122, 117, and 108. Each flagged employee met the assignment rule of at least four negative messages in a rolling 30-day period.
 
 ## Regression results
 
@@ -19,11 +19,11 @@ The model used message frequency, positive/negative/neutral counts, average mess
 
 | Metric | Result |
 |---|---:|
-| MAE | 0.189 |
-| RMSE | 0.270 |
-| R² | 0.848 |
+| MAE | approximately 0.000 |
+| RMSE | approximately 0.000 |
+| R² | 1.000 |
 
-The results are a transparent baseline, not a validated attrition model. Positive and negative counts directly contribute to the target score, so the performance is partly mechanical. The dataset also has no human sentiment labels or actual employee-departure outcomes.
+The results are a transparent baseline, not a validated attrition model. Positive and negative counts directly contribute to the target score, so the perfect performance is mechanically determined. The dataset also has no human sentiment labels or actual employee-departure outcomes.
 
 ## Limitations
 

@@ -46,7 +46,7 @@ jupyter nbconvert --to notebook --execute notebooks/employee_sentiment_analysis.
 
 ### Sentiment labeling
 
-The messages are unlabeled, so the project uses a deterministic offline lexicon scorer. It combines a small auditable positive/negative vocabulary with three-token negation handling and simple intensifier weighting. The normalized score is bounded to `[-1, 1]`; scores at or above `0.12` are Positive, scores at or below `-0.12` are Negative, and the remainder are Neutral. Empty messages are Neutral with a score of zero. This approach is reproducible and keeps message contents local, but it is not a substitute for a human-labeled validation set or a domain-trained language model.
+The messages are unlabeled, so the project uses TextBlob polarity scores. TextBlob returns a polarity value in `[-1, 1]`; scores at or above `0.05` are Positive, scores at or below `-0.05` are Negative, and the remainder are Neutral. Empty messages are Neutral with a score of zero. This approach is reproducible and keeps message contents local, but it is not a substitute for a human-labeled validation set or a domain-trained language model.
 
 ### Monthly score and ranking
 
@@ -62,13 +62,13 @@ The baseline linear regression uses monthly message count, positive/negative/neu
 
 ## Actual run findings
 
-The supplied file produced 2,191 usable messages from 10 senders across 24 calendar months. The sentiment labels were 704 Positive, 1,408 Neutral, and 79 Negative. The aggregate top three anonymized employee identifiers by summed monthly sentiment score were Employee A (22.339), Employee B (21.714), and Employee C (19.455). The rolling 30-day rule flagged one anonymized employee, with four negative messages from 2010-12-18 through 2011-01-01. These are model-derived screening outputs, not verified employee attitudes or attrition outcomes.
+The supplied file produced 2,191 usable messages from 10 senders across 24 calendar months. Using TextBlob polarity, the sentiment labels were 1,250 Positive, 675 Neutral, and 266 Negative. The aggregate top three anonymized employee identifiers by summed monthly score had scores of 122, 117, and 108. The rolling 30-day rule flagged nine anonymized employees. These are model-derived screening outputs, not verified employee attitudes or attrition outcomes.
 
-The regression test split produced MAE `0.189`, RMSE `0.270`, and R² `0.848` across 48 held-out monthly employee rows. Because positive and negative counts are direct ingredients of the target score, this performance is expected to be partly mechanical.
+The regression test split produced MAE approximately `0.000`, RMSE approximately `0.000`, and R² `1.000` across 48 held-out monthly employee rows. Because positive and negative counts are direct ingredients of the target score, this performance is mechanically determined and must not be interpreted as predictive evidence.
 
 ## Outputs
 
-After execution, inspect `outputs/reports/run_summary.json` for actual dataset counts, flight-risk flags, regression metrics, and model coefficients. Charts are stored in `outputs/visualizations/`. Findings in this README are intentionally not hardcoded; they are generated from the supplied dataset by the workflow.
+After execution, inspect the CSV files in `outputs/reports/` and `outputs/predictions/` for dataset counts, flight-risk flags, rankings, and regression evaluation. Charts are stored in `outputs/visualizations/`. Findings in this README are based on the supplied dataset and the TextBlob workflow.
 
 ## Limitations
 
