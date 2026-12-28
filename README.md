@@ -63,7 +63,7 @@ The baseline linear regression uses monthly message count, positive/negative/neu
 
 ## Actual run findings
 
-The supplied file produced 2,191 usable messages from 10 senders across 24 calendar months. The sentiment labels were 704 Positive, 1,408 Neutral, and 79 Negative. The aggregate top three employees by summed monthly sentiment score were `lydia.delgado@enron.com` (22.339), `johnny.palmer@enron.com` (21.714), and `bobette.riner@ipgdirect.com` (19.455). The rolling 30-day rule flagged `rhonda.denton@enron.com`, with four negative messages from 2010-12-18 through 2011-01-01. These are model-derived screening outputs, not verified employee attitudes or attrition outcomes.
+The supplied file produced 2,191 usable messages from 10 senders across 24 calendar months. The sentiment labels were 704 Positive, 1,408 Neutral, and 79 Negative. The aggregate top three anonymized employee identifiers by summed monthly sentiment score were Employee A (22.339), Employee B (21.714), and Employee C (19.455). The rolling 30-day rule flagged one anonymized employee, with four negative messages from 2010-12-18 through 2011-01-01. These are model-derived screening outputs, not verified employee attitudes or attrition outcomes.
 
 The regression test split produced MAE `0.189`, RMSE `0.270`, and R² `0.848` across 48 held-out monthly employee rows. Because positive and negative counts are direct ingredients of the target score, this performance is expected to be partly mechanical.
 
