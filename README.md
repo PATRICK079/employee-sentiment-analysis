@@ -19,8 +19,7 @@ employee-sentiment-analysis/
 │   ├── visualizations/       # PNG charts
 │   ├── reports/              # CSV and JSON summaries
 │   └── predictions/          # regression evaluation
-├── src/                      # modular implementation
-├── tests/
+├── notebooks/                # complete analysis workflow
 ├── requirements.txt
 └── README.md
 ```
@@ -31,17 +30,17 @@ employee-sentiment-analysis/
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python src/main.py --input data/raw/test.csv
+jupyter notebook notebooks/employee_sentiment_analysis.ipynb
 ```
 
-To execute the notebook after running the pipeline:
+Run the notebook cells from top to bottom. It loads `data/raw/test.csv`, cleans the messages, labels sentiment, creates EDA charts, calculates monthly scores and rankings, identifies rolling 30-day flight-risk indicators, evaluates the regression model, and writes outputs under `outputs/`.
+
+To execute the notebook non-interactively:
 
 ```bash
 jupyter nbconvert --to notebook --execute notebooks/employee_sentiment_analysis.ipynb \
-  --output notebooks/employee_sentiment_analysis_executed.ipynb
+  --output employee_sentiment_analysis_executed.ipynb --output-dir notebooks
 ```
-
-Run tests with `pytest` if it is installed, or execute the test module under a Python test runner.
 
 ## Methodology
 
